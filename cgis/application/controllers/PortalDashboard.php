@@ -1053,10 +1053,10 @@ class PortalDashboard extends CI_Controller
                             : null;
                         $NM_ANGKUT = isset($header->nmAngkut)
                             ? trim((string) $header->nmAngkut)
-                            : null;
+                            : '';
                         $NO_VOY_FLIGHT = isset($header->nomorVoyFlight)
                             ? trim((string) $header->nomorVoyFlight)
-                            : null;
+                            : '';
                         $KD_GUDANG = isset($header->kodeGudang)
                             ? trim((string) $header->kodeGudang)
                             : null;
@@ -1125,10 +1125,10 @@ class PortalDashboard extends CI_Controller
                             : null;
                         $NM_ANGKUT = isset($header->vessel_name)
                             ? trim((string) $header->vessel_name)
-                            : null;
+                            : '';
                         $NO_VOY_FLIGHT = isset($header->voyage)
                             ? trim((string) $header->voyage)
-                            : null;
+                            : '';
                         $KD_GUDANG = isset($header->warehouse_origin)
                             ? trim((string) $header->warehouse_origin)
                             : null;
@@ -1166,6 +1166,7 @@ class PortalDashboard extends CI_Controller
                     // VALIDASI IDENTITAS DOKUMEN
                     // ======================================================
                     $isNpe = ($xmlPath === '/get-ekspor-npe');
+                    $isSppbe = ($nomanual === '11' || $nomanual === 11);
 
                     if (
                         $NO_DOK_INOUT === null ||
@@ -1179,7 +1180,7 @@ class PortalDashboard extends CI_Controller
                     }
 
                     if (
-                        !$isNpe &&
+                        (!$isNpe || !$isSppbe) &&
                         (
                             $NM_ANGKUT === null ||
                             trim((string) $NM_ANGKUT) === '' ||
