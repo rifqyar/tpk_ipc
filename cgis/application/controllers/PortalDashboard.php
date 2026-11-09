@@ -1180,7 +1180,7 @@ class PortalDashboard extends CI_Controller
                     }
 
                     if (
-                        (!$isNpe || !$isSppbe) &&
+                        (!$isNpe && !$isSppbe) &&
                         (
                             $NM_ANGKUT === null ||
                             trim((string) $NM_ANGKUT) === '' ||
