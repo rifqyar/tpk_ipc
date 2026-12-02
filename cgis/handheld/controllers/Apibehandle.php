@@ -160,7 +160,7 @@ class Apibehandle extends CI_Controller
 				JOIN (SELECT AA.NO_SPK, AA.NO_DOK, AA.TGL_DOK, BB.NO_CONT 
 					  FROM t_spk AA 
 					  JOIN t_spk_cont BB ON AA.ID = BB.ID) C 
-				ON C.NO_DOK = B.NO_DOK AND C.TGL_DOK = B.TGL_DOK AND C.NO_CONT = A.NO_CONT
+				ON (C.NO_DOK = B.NO_DOK OR TRIM(TRAILING '.' FROM C.NO_DOK) = TRIM(TRAILING '.' FROM B.NO_DOK)) AND C.TGL_DOK = B.TGL_DOK AND C.NO_CONT = A.NO_CONT
 				LEFT JOIN t_operation D ON D.NO_SPK = C.NO_SPK AND D.NO_CONT = A.NO_CONT
 				left join t_gatepass E on E.NO_DOK = B.NO_DOK and E.NO_CONT = A.NO_CONT and E.TGL_DOK = B.TGL_DOK
 				left join (select * from t_job_slip tjs where tjs.JENIS = 'BEHANDLE 1' and STATUS = 'DONE' and KD_STATUS = '50') F
