@@ -298,9 +298,9 @@ class ServiceSAP extends CI_Controller
         }
 
         // PERIODE PROMO
-        $promo_start = strtotime('2026-03-13');
-        $promo_end   = strtotime('2026-03-29');
-        $promo_diskon = 0.50;
+        $promo_start = strtotime('2026-12-18');
+        $promo_end   = strtotime('2026-01-05');
+        $promo_diskon = 0.25;
 
         $sql = "SELECT
             concat('DEL',rdh.ID) as 'ID',
@@ -315,7 +315,7 @@ class ServiceSAP extends CI_Controller
             rdh.NO_VOY,
             rdh.NO_BL,
             concat('IDR') as 'VALUTA' ,
-            concat('PEMBAYARAN PENUMPUKAN COMMON AREA (DISKON 50% MAR 2026)') as 'REMARK',
+            concat('PEMBAYARAN PENUMPUKAN COMMON AREA (DISKON 25% NATARU 2026)') as 'REMARK',
             concat('11') as 'PPN_PERSEN',
             concat('COMMON AREA NPCT1') as 'LOKASI',
             concat('DELIVERY') as 'JENIS_KEGIATAN'
